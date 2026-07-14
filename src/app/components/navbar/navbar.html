@@ -1,0 +1,41 @@
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container">
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNav"
+      aria-controls="mainNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">HOME</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/world" routerLinkActive="active">WORLD</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/technology" routerLinkActive="active">TECHNOLOGY</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/sports" routerLinkActive="active">SPORTS</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/finance" routerLinkActive="active">FINANCE</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/entertainment" routerLinkActive="active">ENTERTAINMENT</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about" routerLinkActive="active">ABOUT</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

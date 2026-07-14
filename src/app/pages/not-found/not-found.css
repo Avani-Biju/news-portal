@@ -1,0 +1,4 @@
+.not-found-page {
+  background-color: var(--background-color);
+  min-height: 60vh;
+}

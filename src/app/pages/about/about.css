@@ -1,0 +1,9 @@
+.about-page {
+  background-color: var(--background-color);
+}
+
+.about-item,
+.coverage-card {
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+}

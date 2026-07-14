@@ -1,0 +1,186 @@
+<main class="home-page py-4 py-lg-5">
+  <div class="container">
+    <section class="news-panel p-3 p-lg-4 mb-4">
+      <div class="row g-3 align-items-end">
+        <div class="col-12 col-lg-6">
+          <span class="section-label">Newsroom Search</span>
+          <h1 class="editorial-heading h2 mb-2">Today's Front Page</h1>
+          <p class="text-secondary mb-0">A balanced live mix of world, technology, sports, finance, and entertainment coverage.</p>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="row g-2">
+            <div class="col-12">
+              <input
+                #searchInput
+                type="search"
+                class="form-control form-control-lg search-input"
+                placeholder="Search headlines, summaries, or topics"
+                (input)="updateSearch(searchInput.value)"
+              />
+            </div>
+            <div class="col-12">
+              <div class="d-flex flex-wrap gap-2">
+                @for (category of categories; track category.value) {
+                  <button
+                    type="button"
+                    class="btn btn-sm"
+                    [class.btn-news-primary]="selectedCategory() === category.value"
+                    [class.btn-news-outline]="selectedCategory() !== category.value"
+                    (click)="selectCategory(category.value)"
+                  >
+                    {{ category.label }}
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    @if (loading()) {
+      <div class="loading-shell">
+        <div class="spinner-border text-secondary mb-3" role="status" aria-hidden="true"></div>
+        <p class="mb-0">Loading the latest edition...</p>
+      </div>
+    } @else if (errorMessage()) {
+      <div class="error-shell">
+        <p class="mb-3">{{ errorMessage() }}</p>
+        <button type="button" class="btn btn-news-primary" (click)="retry()">Try Again</button>
+      </div>
+    } @else if (!featuredArticle()) {
+      <div class="empty-shell">
+        <p class="mb-0">No stories matched your search. Try a broader keyword or switch categories.</p>
+      </div>
+    } @else {
+      <div class="row g-4">
+        <aside class="col-12 col-lg-3">
+          <section class="news-panel p-3 h-100">
+            <div class="news-panel-header">
+              <span class="section-label">Latest</span>
+              <h2 class="editorial-heading h4 mb-0">Latest Headlines</h2>
+            </div>
+
+            <div class="headline-list">
+              @for (headline of latestHeadlines(); track headline.id) {
+                <a
+                  class="headline-link"
+                  [routerLink]="['/article', headline.routeCategory, headline.slug]"
+                >
+                  {{ headline.title }}
+                </a>
+              }
+            </div>
+          </section>
+        </aside>
+
+        <section class="col-12 col-lg-6">
+          <article class="news-panel p-3 p-lg-4 mb-4">
+            <div class="news-panel-header">
+              <span class="section-label">Featured News</span>
+              <h2 class="editorial-heading h4 mb-0">{{ featuredArticle()!.displayCategory }}</h2>
+            </div>
+
+            <img
+              [src]="featuredArticle()!.imageUrl"
+              [alt]="featuredArticle()!.title"
+              class="featured-image mb-3"
+            />
+
+            <span class="story-kicker">{{ featuredArticle()!.displayCategory }}</span>
+            <h3 class="editorial-heading featured-title">{{ featuredArticle()!.title }}</h3>
+            <p class="featured-summary">{{ featuredArticle()!.summary }}</p>
+            <a
+              class="btn btn-news-primary"
+              [routerLink]="['/article', featuredArticle()!.routeCategory, featuredArticle()!.slug]"
+            >
+              Read More
+            </a>
+          </article>
+
+          @for (section of categorySections(); track section.title) {
+            <section class="news-panel p-3 p-lg-4 mb-4">
+              <div class="news-panel-header d-flex justify-content-between align-items-end">
+                <div>
+                  <span class="section-label">Coverage</span>
+                  <h2 class="editorial-heading h4 mb-0">{{ section.title }}</h2>
+                </div>
+                <a class="section-link" [routerLink]="['/', section.title.toLowerCase()]">View Section</a>
+              </div>
+
+              <div class="row g-3">
+                @for (article of section.articles; track article.id) {
+                  <div class="col-12 col-md-6">
+                    <article class="card h-100 story-card">
+                      <img [src]="article.imageUrl" [alt]="article.title" class="card-img-top story-image" />
+                      <div class="card-body">
+                        <h3 class="story-title">
+                          <a [routerLink]="['/article', article.routeCategory, article.slug]">{{ article.title }}</a>
+                        </h3>
+                        <p class="story-summary mb-0">{{ article.summary }}</p>
+                      </div>
+                    </article>
+                  </div>
+                }
+              </div>
+            </section>
+          }
+        </section>
+
+        <aside class="col-12 col-lg-3">
+          <div class="d-grid gap-4">
+            <section class="news-panel p-3">
+              <div class="news-panel-header">
+                <span class="section-label">Trending</span>
+                <h2 class="editorial-heading h5 mb-0">Trending News</h2>
+              </div>
+
+              <div class="sidebar-list">
+                @for (article of trendingNews(); track article.id) {
+                  <a class="sidebar-link" [routerLink]="['/article', article.routeCategory, article.slug]">
+                    {{ article.title }}
+                  </a>
+                }
+              </div>
+            </section>
+
+            <section class="news-panel p-3">
+              <div class="news-panel-header">
+                <span class="section-label">Editor's Desk</span>
+                <h2 class="editorial-heading h5 mb-0">Editor's Picks</h2>
+              </div>
+
+              <div class="sidebar-list">
+                @for (article of editorsPicks(); track article.id) {
+                  <a class="sidebar-link" [routerLink]="['/article', article.routeCategory, article.slug]">
+                    {{ article.title }}
+                  </a>
+                }
+              </div>
+            </section>
+
+            <section class="news-panel p-3">
+              <div class="news-panel-header">
+                <span class="section-label">Audience</span>
+                <h2 class="editorial-heading h5 mb-0">Most Viewed</h2>
+              </div>
+
+              <div class="sidebar-list">
+                @for (article of mostViewed(); track article.id) {
+                  <a class="sidebar-link" [routerLink]="['/article', article.routeCategory, article.slug]">
+                    {{ article.title }}
+                  </a>
+                }
+              </div>
+            </section>
+
+            <section class="news-panel p-4 text-center ad-panel">
+              <span class="section-label d-block mb-2">Advertisement</span>
+              <p class="mb-0 text-secondary">728 x 90 sponsor placement</p>
+            </section>
+          </div>
+        </aside>
+      </div>
+    }
+  </div>
+</main>

@@ -1,0 +1,89 @@
+.custom-navbar{
+
+    background:#ffffff;
+
+    border-top:1px solid #ddd;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+.navbar-nav{
+
+    gap:18px;
+
+}
+
+.navbar-toggler{
+
+    border:1px solid #ddd;
+
+    border-radius:0;
+
+}
+
+.navbar-toggler:focus{
+
+    box-shadow:none;
+
+}
+
+.navbar-toggler-icon{
+
+    width:1.1em;
+
+    height:1.1em;
+
+}
+
+.nav-link{
+
+    color:#1b1b1b;
+
+    font-weight:600;
+
+    letter-spacing:1px;
+
+    font-size:14px;
+
+    transition:.3s;
+
+    padding:12px 0;
+
+    border-bottom:3px solid transparent;
+
+}
+
+.nav-link:hover{
+
+    color:#640E0F;
+
+    border-bottom:3px solid #640E0F;
+
+}
+
+.active{
+
+    color:#640E0F !important;
+
+    border-bottom:3px solid #640E0F;
+
+}
+
+@media (max-width: 991.98px){
+
+    .navbar-nav{
+
+        gap:0;
+
+        padding:8px 0;
+
+    }
+
+    .nav-link{
+
+        padding:10px 0;
+
+    }
+
+}

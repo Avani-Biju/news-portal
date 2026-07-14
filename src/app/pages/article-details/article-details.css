@@ -1,0 +1,59 @@
+.article-page {
+  background-color: var(--background-color);
+}
+
+.article-title {
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.12;
+  margin: 0.6rem 0 1rem;
+}
+
+.article-image {
+  border: 1px solid var(--border-color);
+  display: block;
+  max-height: 520px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.article-summary,
+.article-body p,
+.comments-box {
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.article-body p {
+  margin-bottom: 1.25rem;
+}
+
+.meta-line {
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+}
+
+.comments-box {
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.25rem;
+}
+
+.related-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.related-link {
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-color);
+  font-weight: 600;
+  line-height: 1.55;
+  padding: 0.9rem 0;
+  text-decoration: none;
+}
+
+.related-link:hover {
+  color: var(--primary-color);
+}

@@ -1,0 +1,50 @@
+<main class="about-page py-4 py-lg-5">
+  <div class="container">
+    <section class="news-panel p-4 p-lg-5 mb-4">
+      <span class="section-label">About The Chronicle</span>
+      <h1 class="editorial-heading display-6 mb-3">A newspaper-style digital reading experience built for clarity, balance, and depth.</h1>
+      <p class="lead text-secondary mb-0">
+        The Daily Chronicle is designed to present a clean front page, strong section-based navigation, and readable long-form article layouts that feel familiar to readers of major newsrooms.
+      </p>
+    </section>
+
+    <div class="row g-4">
+      <div class="col-12 col-lg-6">
+        <section class="news-panel p-4 h-100">
+          <div class="news-panel-header">
+            <span class="section-label">Editorial Mission</span>
+            <h2 class="editorial-heading h4 mb-0">What guides the product</h2>
+          </div>
+
+          <div class="d-grid gap-3">
+            @for (principle of principles; track principle) {
+              <div class="about-item">
+                <p class="mb-0">{{ principle }}</p>
+              </div>
+            }
+          </div>
+        </section>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <section class="news-panel p-4 h-100">
+          <div class="news-panel-header">
+            <span class="section-label">Coverage</span>
+            <h2 class="editorial-heading h4 mb-0">Core desks</h2>
+          </div>
+
+          <div class="row g-3">
+            @for (area of coverageAreas; track area.title) {
+              <div class="col-12">
+                <div class="coverage-card">
+                  <h3 class="h6 editorial-heading mb-2">{{ area.title }}</h3>
+                  <p class="mb-0 text-secondary">{{ area.description }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>

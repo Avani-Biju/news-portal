@@ -1,1 +1,95 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --primary-color: #640e0f;
+  --accent-color: #b08d57;
+  --background-color: #fafafa;
+  --surface-color: #ffffff;
+  --surface-muted: #f5f1ea;
+  --text-color: #1b1b1b;
+  --text-muted: #5d5d5d;
+  --border-color: #dddddd;
+}
+
+body[data-theme='dark'] {
+  --background-color: #151515;
+  --surface-color: #1f1f1f;
+  --surface-muted: #262626;
+  --text-color: #f3f3f3;
+  --text-muted: #c9c9c9;
+  --border-color: #3b3b3b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: "Inter", sans-serif;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+.editorial-heading {
+  font-family: "Cinzel", serif;
+}
+
+.section-label {
+  color: var(--accent-color);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.news-panel {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+}
+
+.news-panel-header {
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1rem;
+  padding-bottom: 0.9rem;
+}
+
+.loading-shell,
+.error-shell,
+.empty-shell {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  text-align: center;
+}
+
+.btn-news-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  border-radius: 0;
+  color: #fff;
+}
+
+.btn-news-primary:hover {
+  background-color: #4e0b0c;
+  border-color: #4e0b0c;
+  color: #fff;
+}
+
+.btn-news-outline {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 0;
+  color: var(--text-color);
+}
+
+.btn-news-outline:hover {
+  border-color: var(--accent-color);
+  color: var(--primary-color);
+}

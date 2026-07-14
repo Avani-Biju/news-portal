@@ -1,0 +1,87 @@
+<main class="article-page py-4 py-lg-5">
+  <div class="container">
+    @if (loading()) {
+      <div class="loading-shell">
+        <div class="spinner-border text-secondary mb-3" role="status" aria-hidden="true"></div>
+        <p class="mb-0">Loading article...</p>
+      </div>
+    } @else if (errorMessage()) {
+      <div class="error-shell">
+        <p class="mb-3">{{ errorMessage() }}</p>
+        <button type="button" class="btn btn-news-primary" (click)="retry()">Try Again</button>
+      </div>
+    } @else if (article(); as story) {
+      <article class="news-panel p-3 p-lg-4 mb-4">
+        <div class="article-header">
+          <span class="section-label">{{ story.displayCategory }}</span>
+          <h1 class="editorial-heading article-title">{{ story.title }}</h1>
+          <div class="meta-line mb-3">
+            <span>{{ story.author }}</span>
+            <span>•</span>
+            <span>{{ story.publishedAt | date:'fullDate' }}</span>
+            <span>•</span>
+            <span>{{ story.readingTime }} min read</span>
+            <span>•</span>
+            <span>{{ story.source }}</span>
+          </div>
+        </div>
+
+        <img [src]="story.imageUrl" [alt]="story.title" class="article-image mb-4" />
+
+        <div class="row g-4">
+          <div class="col-12 col-xl-8">
+            <p class="article-summary lead">{{ story.summary }}</p>
+
+            <div class="article-body">
+              @for (paragraph of contentParagraphs(); track paragraph) {
+                <p>{{ paragraph }}</p>
+              }
+            </div>
+
+            <section class="comments-box mt-4">
+              <h2 class="editorial-heading h5 mb-2">Comments</h2>
+              <p class="text-secondary mb-0">Comments will appear here in a future backend-enabled version of the portal.</p>
+            </section>
+          </div>
+
+          <aside class="col-12 col-xl-4">
+            <section class="news-panel p-3 mb-4">
+              <div class="news-panel-header">
+                <span class="section-label">Share</span>
+                <h2 class="editorial-heading h5 mb-0">Spread this story</h2>
+              </div>
+
+              @if (shareLinks(); as links) {
+                <div class="d-grid gap-2">
+                  <a class="btn btn-news-outline" [href]="links.facebook" target="_blank" rel="noreferrer">Facebook</a>
+                  <a class="btn btn-news-outline" [href]="links.twitter" target="_blank" rel="noreferrer">X / Twitter</a>
+                  <a class="btn btn-news-outline" [href]="links.linkedin" target="_blank" rel="noreferrer">LinkedIn</a>
+                  <a class="btn btn-news-outline" [href]="links.email">Email</a>
+                </div>
+              }
+
+              <button type="button" class="btn btn-news-primary w-100 mt-3" (click)="toggleBookmark()">
+                {{ isBookmarked() ? 'Remove Bookmark' : 'Bookmark Article' }}
+              </button>
+            </section>
+
+            <section class="news-panel p-3">
+              <div class="news-panel-header">
+                <span class="section-label">Related</span>
+                <h2 class="editorial-heading h5 mb-0">More in {{ story.displayCategory }}</h2>
+              </div>
+
+              <div class="related-list">
+                @for (item of relatedArticles(); track item.id) {
+                  <a class="related-link" [routerLink]="['/article', item.routeCategory, item.slug]">
+                    {{ item.title }}
+                  </a>
+                }
+              </div>
+            </section>
+          </aside>
+        </div>
+      </article>
+    }
+  </div>
+</main>
